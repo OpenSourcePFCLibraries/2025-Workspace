@@ -329,6 +329,7 @@ public function integer of_focusmnemonictarget ();//////////////////////////////
 //
 //	Version
 //	2025	Initial version (#116)
+//	2025	One test for the first or a nearer control
 //
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -361,6 +362,7 @@ window			lw_parent
 userobject		luo_parent
 windowobject	lwo_controls[]
 dragobject		ldo_control, ldo_target, ldo_right, ldo_below
+boolean			lb_nearer
 
 ls_mnemonic = of_GetMnemonic()
 If ls_mnemonic = "" Then Return 0
@@ -397,24 +399,18 @@ For li_i = 1 To li_count
 	If ldo_control.Y < this.Y + this.Height And ldo_control.Y + ldo_control.Height > this.Y Then
 		// On the same line: the nearest one to the right
 		If ldo_control.X > this.X Then
-			If Not IsValid(ldo_right) Then
-				ldo_right = ldo_control
-			ElseIf ldo_control.X < ldo_right.X Then
-				ldo_right = ldo_control
-			Else
-				// Not nearer than the control already found
-			End If
+			// The first one found, or nearer than the one already found
+			lb_nearer = Not IsValid(ldo_right)
+			If Not lb_nearer Then lb_nearer = (ldo_control.X < ldo_right.X)
+			If lb_nearer Then ldo_right = ldo_control
 		End If
 	ElseIf ldo_control.Y > this.Y Then
 		// Below, and in line: the nearest one
 		If ldo_control.X < this.X + this.Width And ldo_control.X + ldo_control.Width > this.X Then
-			If Not IsValid(ldo_below) Then
-				ldo_below = ldo_control
-			ElseIf ldo_control.Y < ldo_below.Y Then
-				ldo_below = ldo_control
-			Else
-				// Not nearer than the control already found
-			End If
+			// The first one found, or nearer than the one already found
+			lb_nearer = Not IsValid(ldo_below)
+			If Not lb_nearer Then lb_nearer = (ldo_control.Y < ldo_below.Y)
+			If lb_nearer Then ldo_below = ldo_control
 		End If
 	Else
 		// Above the label: not a target
