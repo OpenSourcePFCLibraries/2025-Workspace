@@ -24,8 +24,6 @@ public function boolean of_isalphanum (string as_source)
 public function string of_quote (string as_source)
 public function boolean of_isspace (string as_source)
 public function boolean of_ispunctuation (string as_source)
-public function long of_lastpos (string as_source, string as_target, long al_start)
-public function long of_lastpos (string as_source, string as_target)
 public function string of_globalreplace (string as_source, string as_old, string as_new, boolean ab_ignorecase)
 public function string of_globalreplace (string as_source, string as_old, string as_new)
 public function long of_countoccurrences (string as_source, string as_target)
@@ -464,55 +462,6 @@ loop
 	
 // Entire string is punctuation.
 return True
-end function
-
-public function long of_lastpos (string as_source, string as_target, long al_start);//////////////////////////////////////////////////////////////////////////////
-//	Function:  		of_LastPos	
-//////////////////////////////////////////////////////////////////////////////
-Long	ll_Cnt, ll_Pos
-
-//Check for Null Parameters.
-IF IsNull(as_source) or IsNull(as_target) or IsNull(al_start) Then
-	SetNull(ll_Cnt)
-	Return ll_Cnt
-End If
-
-//Check for an empty string
-If Len(as_Source) = 0 Then
-	Return 0
-End If
-
-// Check for the starting position, 0 means start at the end.
-If al_start=0 Then  
-	al_start=Len(as_Source)
-End If
-
-//Perform find
-For ll_Cnt = al_start to 1 Step -1
-	ll_Pos = Pos(as_Source, as_Target, ll_Cnt)
-	If ll_Pos = ll_Cnt Then 
-		//String was found
-		Return ll_Cnt
-	End If
-Next
-
-//String was not found
-Return 0
-end function
-
-public function long of_lastpos (string as_source, string as_target);//////////////////////////////////////////////////////////////////////////////
-//	Function:  		of_LastPos	
-//////////////////////////////////////////////////////////////////////////////
-
-//Check for Null Parameters.
-IF IsNull(as_source) or IsNull(as_target) Then
-	Long ll_null
-	SetNull(ll_null)
-	Return ll_null
-End If
-
-//Set the starting position and perform the search
-Return of_LastPos (as_source, as_target, Len(as_Source))
 end function
 
 public function string of_globalreplace (string as_source, string as_old, string as_new, boolean ab_ignorecase);//////////////////////////////////////////////////////////////////////////////
