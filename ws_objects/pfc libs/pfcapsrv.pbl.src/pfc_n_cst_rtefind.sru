@@ -140,6 +140,8 @@ event pfc_replace;//////////////////////////////////////////////////////////////
 //
 //	Version
 //	5.0   Initial version
+//	2025	ReplaceText's result isn't kept: the Find below sets the return
+//			code, and on a RichTextEdit ReplaceText returns a Long
 //
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -189,12 +191,13 @@ Else
 	ls_selectedtext = idw_requestor.SelectedText()	
 End If		
 
-//Only replace if the selected text matches the find text.
+//Only replace if the selected text matches the find text. The Find or FindNext below
+//sets the return code, so ReplaceText's result isn't kept.
 If ls_selectedtext = inv_findattrib.is_find Then
 	If IsValid(irte_requestor) Then
-		li_rc = irte_requestor.ReplaceText ( inv_findattrib.is_replacewith )		
+		irte_requestor.ReplaceText ( inv_findattrib.is_replacewith )		
 	Else
-		li_rc = idw_requestor.ReplaceText (	inv_findattrib.is_replacewith )		
+		idw_requestor.ReplaceText ( inv_findattrib.is_replacewith )		
 	End If	
 End If
 

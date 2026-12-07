@@ -14,7 +14,7 @@ n_cst_appmanager gnv_app
 end variables
 
 global type openiddemo from application
- string appruntimeversion = "25.1.0.6430"
+ string appruntimeversion = "25.1.0.6464"
 integer highdpimode = 0
 end type
 global openiddemo openiddemo
